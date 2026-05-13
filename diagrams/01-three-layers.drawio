@@ -1,0 +1,76 @@
+<mxfile host="65bd71144e">
+    <diagram name="Three Layers" id="three-layers">
+        <mxGraphModel dx="1295" dy="920" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="900" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title" value="&lt;b&gt;Слоённая архитектура (Layered Architecture)&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=20;" parent="1" vertex="1">
+                    <mxGeometry x="340" y="20" width="520" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="controller-box" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;arcSize=8;" parent="1" vertex="1">
+                    <mxGeometry x="90" y="70" width="1000" height="160" as="geometry"/>
+                </mxCell>
+                <mxCell id="controller-label" value="&lt;b&gt;ROUTER / CONTROLLER&lt;/b&gt;&lt;br&gt;HTTP in/out&lt;div&gt;Kafka in/out&lt;/div&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=16;fontColor=#1e3a5f;" parent="1" vertex="1">
+                    <mxGeometry x="105" y="80" width="220" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="controller-desc" value="&lt;div style=&quot;text-align:left&quot;&gt;&lt;b&gt;Ответственность:&lt;/b&gt;&lt;br&gt;• Принимает HTTP-запрос (req)&lt;br&gt;• Извлекает данные из req.body, req.params, req.query&lt;br&gt;• Вызывает Service&lt;br&gt;• Формирует HTTP-ответ (res): статус-код, headers, тело&lt;/div&gt;&lt;div style=&quot;text-align:left&quot;&gt;&lt;span style=&quot;color: rgb(63, 63, 63);&quot;&gt;• Формирует Kafka response (json):&amp;nbsp;&lt;/span&gt;&lt;/div&gt;" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=13;" parent="1" vertex="1">
+                    <mxGeometry x="330" y="100" width="360" height="110" as="geometry"/>
+                </mxCell>
+                <mxCell id="controller-knows" value="&lt;div style=&quot;text-align:left&quot;&gt;&lt;b&gt;Знает про:&lt;/b&gt; req, res,&lt;br&gt;status codes, headers,&lt;br&gt;Content-Type&lt;/div&gt;" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=13;fontColor=#6c8ebf;" parent="1" vertex="1">
+                    <mxGeometry x="780" y="100" width="200" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="arrow1" value="" style="endArrow=block;html=1;strokeWidth=3;strokeColor=#333333;endFill=1;" parent="1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="600" y="240" as="sourcePoint"/>
+                        <mxPoint x="600" y="280" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="arrow1-label" value="вызывает" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=12;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="610" y="245" width="80" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="service-box" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;arcSize=8;" parent="1" vertex="1">
+                    <mxGeometry x="100" y="280" width="1000" height="160" as="geometry"/>
+                </mxCell>
+                <mxCell id="service-label" value="&lt;b&gt;SERVICE&lt;/b&gt;&lt;br&gt;Бизнес-логика" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=16;fontColor=#2d5016;" parent="1" vertex="1">
+                    <mxGeometry x="80" y="290" width="180" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="service-desc" value="&lt;div style=&quot;text-align:left&quot;&gt;&lt;b&gt;Ответственность:&lt;/b&gt;&lt;br&gt;• Содержит бизнес-правила и валидацию&lt;br&gt;• Координирует работу Repository&lt;br&gt;• НЕ знает про HTTP (нет req/res, нет статус-кодов)&lt;br&gt;• Принимает данные → возвращает данные (или бросает ошибку)&lt;/div&gt;" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=13;" parent="1" vertex="1">
+                    <mxGeometry x="300" y="290" width="400" height="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="service-knows" value="&lt;div style=&quot;text-align:left&quot;&gt;&lt;b&gt;НЕ знает про:&lt;/b&gt; req, res,&lt;br&gt;HTTP, status codes,&lt;br&gt;Express, Fastify&lt;br&gt;&lt;br&gt;&lt;b&gt;Можно вызвать из:&lt;/b&gt;&lt;br&gt;• HTTP handler&lt;br&gt;• CLI&lt;br&gt;• Тест&lt;br&gt;• Worker&lt;/div&gt;" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=13;fontColor=#82b366;" parent="1" vertex="1">
+                    <mxGeometry x="780" y="290" width="200" height="140" as="geometry"/>
+                </mxCell>
+                <mxCell id="arrow2" value="" style="endArrow=block;html=1;strokeWidth=3;strokeColor=#333333;endFill=1;" parent="1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="600" y="440" as="sourcePoint"/>
+                        <mxPoint x="600" y="480" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="arrow2-label" value="вызывает" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=12;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="610" y="445" width="80" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="repo-box" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;arcSize=8;" parent="1" vertex="1">
+                    <mxGeometry x="100" y="480" width="1000" height="160" as="geometry"/>
+                </mxCell>
+                <mxCell id="repo-label" value="&lt;b&gt;REPOSITORY&lt;/b&gt;&lt;br&gt;Данные" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=16;fontColor=#7a5e00;" parent="1" vertex="1">
+                    <mxGeometry x="80" y="490" width="180" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="repo-desc" value="&lt;div style=&quot;text-align:left&quot;&gt;&lt;b&gt;Ответственность:&lt;/b&gt;&lt;br&gt;• Хранение и чтение данных (CRUD)&lt;br&gt;• Абстракция над источником данных&lt;br&gt;• Не содержит бизнес-правил&lt;br&gt;• Можно подменить: память → файл → PostgreSQL → MongoDB&lt;/div&gt;" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=13;" parent="1" vertex="1">
+                    <mxGeometry x="300" y="490" width="400" height="110" as="geometry"/>
+                </mxCell>
+                <mxCell id="repo-knows" value="&lt;div style=&quot;text-align:left&quot;&gt;&lt;b&gt;Источники данных:&lt;/b&gt;&lt;br&gt;• In-memory (Map/Array)&lt;br&gt;• JSON-файл&lt;br&gt;• PostgreSQL&lt;br&gt;• MongoDB&lt;br&gt;• Redis&lt;br&gt;• External API&lt;/div&gt;" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=13;fontColor=#d6b656;" parent="1" vertex="1">
+                    <mxGeometry x="780" y="490" width="200" height="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="db-shape" value="💾 Данные&lt;br&gt;(Memory / File / DB)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#f5f5f5;strokeColor=#666666;fontSize=13;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="500" y="670" width="200" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="arrow3" value="" style="endArrow=block;html=1;strokeWidth=2;strokeColor=#666666;endFill=1;" parent="1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="600" y="640" as="sourcePoint"/>
+                        <mxPoint x="600" y="670" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

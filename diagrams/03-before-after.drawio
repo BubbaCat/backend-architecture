@@ -1,0 +1,73 @@
+<mxfile host="65bd71144e">
+    <diagram name="Before vs After" id="before-after">
+        <mxGraphModel dx="914" dy="649" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="700" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title" value="&lt;b&gt;Рефакторинг: «Толстый контроллер» → Слоённая архитектура&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=20;" parent="1" vertex="1">
+                    <mxGeometry x="300" y="20" width="700" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="before-title" value="&lt;b&gt;ДО: «Толстый контроллер»&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=16;fontColor=#cc0000;" parent="1" vertex="1">
+                    <mxGeometry x="120" y="70" width="260" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="fat-box" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=2;" parent="1" vertex="1">
+                    <mxGeometry x="60" y="110" width="380" height="500" as="geometry"/>
+                </mxCell>
+                <mxCell id="fat-title" value="&lt;b&gt;userController.js (380 строк)&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=14;fontColor=#cc0000;" parent="1" vertex="1">
+                    <mxGeometry x="130" y="120" width="240" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="fat-code" value="&lt;div style=&quot;text-align:left;font-family:monospace;font-size:12px&quot;&gt;&lt;b&gt;app.post(&quot;/users&quot;, async (req, res) =&amp;gt; {&lt;/b&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;// 1. Парсим данные&lt;br&gt;&amp;nbsp;&amp;nbsp;const { name, email } = req.body;&lt;br&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;// 2. Валидация (бизнес-логика)&lt;br&gt;&amp;nbsp;&amp;nbsp;if (!name || name.length &amp;lt; 2) {&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;return res.status(400)&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;.json({ error: &quot;Имя слишком короткое&quot; });&lt;br&gt;&amp;nbsp;&amp;nbsp;}&lt;br&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;// 3. Проверка уникальности (бизнес+данные)&lt;br&gt;&amp;nbsp;&amp;nbsp;const existing = users.find(&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;u =&amp;gt; u.email === email&lt;br&gt;&amp;nbsp;&amp;nbsp;);&lt;br&gt;&amp;nbsp;&amp;nbsp;if (existing) {&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;return res.status(409)&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;.json({ error: &quot;Email занят&quot; });&lt;br&gt;&amp;nbsp;&amp;nbsp;}&lt;br&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;// 4. Генерация ID (данные)&lt;br&gt;&amp;nbsp;&amp;nbsp;const id = Date.now().toString();&lt;br&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;// 5. Сохранение (данные)&lt;br&gt;&amp;nbsp;&amp;nbsp;const user = { id, name, email };&lt;br&gt;&amp;nbsp;&amp;nbsp;users.push(user);&lt;br&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;// 6. Ответ (HTTP)&lt;br&gt;&amp;nbsp;&amp;nbsp;res.status(201).json(user);&lt;br&gt;&lt;b&gt;});&lt;/b&gt;&lt;/div&gt;" style="text;html=1;align=left;verticalAlign=top;resizable=0;points=[];autosize=1;fontSize=12;fillColor=default;strokeColor=#36393d;imageHeight=550;fillStyle=auto;" parent="1" vertex="1">
+                    <mxGeometry x="90" y="150" width="340" height="340" as="geometry"/>
+                </mxCell>
+                <mxCell id="mid-arrow" value="" style="endArrow=block;html=1;strokeWidth=4;strokeColor=#333333;endFill=1;" parent="1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="480" y="310" as="sourcePoint"/>
+                        <mxPoint x="560" y="310" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="mid-label" value="&lt;b&gt;Рефакторинг&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=14;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="470" y="260" width="110" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="after-title" value="&lt;b&gt;ПОСЛЕ: Слоённая архитектура&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=16;fontColor=#2d7d2d;" parent="1" vertex="1">
+                    <mxGeometry x="720" y="70" width="310" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="after-ctrl" value="&lt;b&gt;user.controller.js&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;app.post(&quot;/users&quot;, async (req, res) =&amp;gt; {&lt;/font&gt;&lt;div&gt;&lt;font style=&quot;font-size:11px&quot;&gt;&amp;nbsp;&amp;nbsp;const result = await userService.create(req.body);&lt;br&gt;&amp;nbsp;&amp;nbsp;res.status(201).json(result);&lt;br&gt;})&lt;/font&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;align=left;" parent="1" vertex="1">
+                    <mxGeometry x="590" y="110" width="420" height="90" as="geometry"/>
+                </mxCell>
+                <mxCell id="aa1" value="" style="endArrow=block;html=1;strokeWidth=2;strokeColor=#2d7d2d;endFill=1;" parent="1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="770" y="200" as="sourcePoint"/>
+                        <mxPoint x="770" y="230" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="after-svc" value="&lt;b&gt;user.service.js&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;async create(data) {&lt;br&gt;&amp;nbsp;&amp;nbsp;if (!data.name || data.name.length &amp;lt; 2)&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;throw new ValidationError(&quot;Имя слишком короткое&quot;);&lt;br&gt;&lt;div style=&quot;&quot;&gt;&lt;span style=&quot;color: rgb(63, 63, 63); background-color: transparent;&quot;&gt;&amp;nbsp; if (await this.repo.findByEmail(data.email))&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;&quot;&gt;&lt;span style=&quot;color: rgb(63, 63, 63); background-color: transparent;&quot;&gt;&amp;nbsp; &amp;nbsp; throw new ConflictError(&quot;Email занят&quot;);&lt;/span&gt;&lt;/div&gt;&amp;nbsp;&amp;nbsp;return this.repo.save({ ...data, id: generateId() });&lt;br&gt;}&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;align=left;" parent="1" vertex="1">
+                    <mxGeometry x="590" y="230" width="420" height="130" as="geometry"/>
+                </mxCell>
+                <mxCell id="aa2" value="" style="endArrow=block;html=1;strokeWidth=2;strokeColor=#2d7d2d;endFill=1;" parent="1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="770" y="360" as="sourcePoint"/>
+                        <mxPoint x="770" y="390" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="after-repo" value="&lt;b&gt;user.repository.js&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;async save(user) { this.users.push(user); return user; }&lt;br&gt;async findByEmail(email) { return this.users.find(u =&amp;gt; u.email === email); }&lt;br&gt;async findAll() { return this.users; }&lt;br&gt;async findById(id) { return this.users.find(u =&amp;gt; u.id === id); }&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;align=left;" parent="1" vertex="1">
+                    <mxGeometry x="590" y="390" width="420" height="110" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend-title" value="&lt;b&gt;Что изменилось:&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=14;" parent="1" vertex="1">
+                    <mxGeometry x="590" y="520" width="120" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend1" value="✅ Service не знает про res.status() — бросает Error" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=12;fontColor=#2d7d2d;" parent="1" vertex="1">
+                    <mxGeometry x="590" y="550" width="350" height="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend2" value="✅ Repository можно подменить (mock в тестах)" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=12;fontColor=#2d7d2d;" parent="1" vertex="1">
+                    <mxGeometry x="590" y="575" width="310" height="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend3" value="✅ Service можно вызвать без HTTP (CLI, тесты, worker)" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=12;fontColor=#2d7d2d;" parent="1" vertex="1">
+                    <mxGeometry x="590" y="600" width="340" height="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend4" value="✅ Каждый файл &lt; 30 строк, легко читать" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=12;fontColor=#2d7d2d;" parent="1" vertex="1">
+                    <mxGeometry x="590" y="625" width="260" height="20" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

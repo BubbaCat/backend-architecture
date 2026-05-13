@@ -1,0 +1,82 @@
+<mxfile host="65bd71144e">
+    <diagram name="Dependency Rule" id="dependency-rule">
+        <mxGraphModel dx="971" dy="690" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="700" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title" value="&lt;b&gt;Правило зависимостей: только ВНИЗ&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=20;" parent="1" vertex="1">
+                    <mxGeometry x="350" y="20" width="500" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="correct-title" value="&lt;b&gt;✅ Правильно&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=18;fontColor=#2d7d2d;" parent="1" vertex="1">
+                    <mxGeometry x="230" y="70" width="140" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="c1" value="&lt;b&gt;Controller&lt;/b&gt;&lt;br&gt;app.post(&quot;/users&quot;, ...)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;" parent="1" vertex="1">
+                    <mxGeometry x="200" y="125" width="200" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="a1" value="" style="endArrow=block;html=1;strokeWidth=3;strokeColor=#2d7d2d;endFill=1;" parent="1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="300" y="180" as="sourcePoint"/>
+                        <mxPoint x="300" y="220" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="a1-label" value="userService.create(data)" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=11;fontColor=#2d7d2d;" parent="1" vertex="1">
+                    <mxGeometry x="310" y="185" width="170" height="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="s1" value="&lt;b&gt;Service&lt;/b&gt;&lt;br&gt;createUser(data)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;" parent="1" vertex="1">
+                    <mxGeometry x="210" y="220" width="200" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="a2" value="" style="endArrow=block;html=1;strokeWidth=3;strokeColor=#2d7d2d;endFill=1;" parent="1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="300" y="280" as="sourcePoint"/>
+                        <mxPoint x="300" y="320" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="a2-label" value="userRepo.save(user)" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=11;fontColor=#2d7d2d;" parent="1" vertex="1">
+                    <mxGeometry x="310" y="285" width="140" height="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="r1" value="&lt;b&gt;Repository&lt;/b&gt;&lt;br&gt;save(user)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;" parent="1" vertex="1">
+                    <mxGeometry x="210" y="320" width="200" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="wrong-title" value="&lt;b&gt;❌ Неправильно&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=18;fontColor=#cc0000;" parent="1" vertex="1">
+                    <mxGeometry x="750" y="70" width="160" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="c2" value="&lt;b&gt;Controller&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;" parent="1" vertex="1">
+                    <mxGeometry x="730" y="120" width="200" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="s2" value="&lt;b&gt;Service&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;" parent="1" vertex="1">
+                    <mxGeometry x="730" y="200" width="200" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="aw1" value="" style="endArrow=block;html=1;strokeWidth=3;strokeColor=#cc0000;endFill=1;" parent="1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="829.52" y="200" as="sourcePoint"/>
+                        <mxPoint x="829.52" y="170" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="aw1-label" value="import { reply } from controller ❌" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=11;fontColor=#cc0000;" parent="1" vertex="1">
+                    <mxGeometry x="580" y="175" width="200" height="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="r2" value="&lt;b&gt;Repository&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;" parent="1" vertex="1">
+                    <mxGeometry x="730" y="280" width="200" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="aw2" value="" style="endArrow=block;html=1;strokeWidth=3;strokeColor=#cc0000;endFill=1;" parent="1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="829.52" y="280" as="sourcePoint"/>
+                        <mxPoint x="829.52" y="250" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="aw2-label" value="import { validate } from service ❌" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=11;fontColor=#cc0000;" parent="1" vertex="1">
+                    <mxGeometry x="580" y="255" width="200" height="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="s3" value="&lt;b&gt;Service&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=13;" parent="1" vertex="1">
+                    <mxGeometry x="730" y="380" width="200" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="s3-bad" value="res.status(400).json({ error }) ❌&lt;br&gt;Service НЕ должен знать про res!" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=#f8cecc;fontSize=12;fontColor=#cc0000;" parent="1" vertex="1">
+                    <mxGeometry x="710" y="440" width="260" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="bottom-note" value="&lt;div style=&quot;text-align:center&quot;&gt;&lt;b&gt;Запомни:&lt;/b&gt; Стрелки зависимостей идут ТОЛЬКО вниз. &lt;br&gt;Controller → Service → Repository&lt;br&gt;Нижний слой НЕ знает про верхний.&lt;/div&gt;" style="shape=callout;whiteSpace=wrap;html=1;perimeter=calloutPerimeter;size=20;position=0.5;position2=1;base=15;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;fontStyle=0;rounded=1;" parent="1" vertex="1">
+                    <mxGeometry x="250" y="500" width="500" height="100" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

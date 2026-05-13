@@ -1,0 +1,14 @@
+{
+  "name": "layered-architecture-lecture",
+  "version": "1.0.0",
+  "description": "Пример слоённой архитектуры для лекции",
+  "type": "module",
+  "scripts": {
+    "dev:bad": "node src/anti-pattern/server.js",
+    "dev:good": "node src/layers/server.js",
+    "demo:no-http": "node src/layers/demo-without-http.js"
+  },
+  "dependencies": {
+    "fastify": "^5.3.3"
+  }
+}
